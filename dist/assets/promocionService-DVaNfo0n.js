@@ -1,0 +1,1 @@
+import{o as e}from"./alerta-CCTWZA5W.js";function t(t=!1){return e(`/api/promociones${t?`?vigente=true`:``}`)}export{t};

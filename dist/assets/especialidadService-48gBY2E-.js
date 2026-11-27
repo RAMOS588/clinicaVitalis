@@ -1,0 +1,1 @@
+import{o as e}from"./alerta-CCTWZA5W.js";function t(){return e(`/api/especialidades`)}export{t};

@@ -1,0 +1,502 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primario: #0d9488;
+    --primario-oscuro: #0f766e;
+    --primario-profundo: #134e4a;
+    --primario-claro: #f0fdfa;
+    --acento: #f59e0b;
+    --acento-hover: #d97706;
+    --peligro: #e11d48;
+    --info: #0284c7;
+    --texto: #0f172a;
+    --texto-suave: #475569;
+    --fondo: #f1f5f9;
+    --blanco: #ffffff;
+    --borde: #e2e8f0;
+    --sombra-suave: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    --sombra-card: 0 10px 25px -5px rgba(15, 118, 110, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    --sombra-hover: 0 20px 35px -10px rgba(13, 148, 136, 0.22);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    color: var(--texto);
+    background-color: var(--fondo);
+    background-image: radial-gradient(at 0% 0%, rgba(20, 184, 166, 0.07) 0px, transparent 50%),
+                      radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.05) 0px, transparent 50%);
+    background-attachment: fixed;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- NAVBAR CON EFECTO CRISTAL --- */
+header#navbar {
+    background: rgba(19, 78, 74, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--blanco);
+    padding: 1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.12);
+}
+
+header#navbar > a:first-child,
+header#navbar .logo {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--blanco);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+header#navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+header#navbar a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    padding: 0.5rem 0.9rem;
+    border-radius: 99px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: all 0.25s ease;
+}
+
+header#navbar a:hover,
+header#navbar a.activo {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--blanco);
+    transform: translateY(-1px);
+}
+
+header#navbar a[href*="carrito"] {
+    background: var(--acento);
+    color: var(--blanco);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    margin-left: 0.5rem;
+}
+
+header#navbar a[href*="carrito"]:hover {
+    background: var(--acento-hover);
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+main {
+    max-width: 1240px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+h1 {
+    margin-bottom: 1.5rem;
+    color: var(--primario-profundo);
+    font-size: 2.15rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+h2 {
+    margin: 3rem 0 1.5rem;
+    color: var(--primario-profundo);
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+h2::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 28px;
+    background: linear-gradient(180deg, var(--primario), var(--acento));
+    border-radius: 99px;
+}
+
+/* --- HERO BANNER DE PORTADA --- */
+.hero {
+    background: linear-gradient(135deg, #134e4a 0%, #0f766e 45%, #14b8a6 100%);
+    color: var(--blanco);
+    padding: 4.5rem 2.5rem;
+    border-radius: 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -15px rgba(15, 118, 110, 0.4);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero h1 {
+    color: var(--blanco);
+    font-size: 2.75rem;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    max-width: 780px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 620px;
+    margin: 0 auto 1.5rem;
+}
+
+/* --- BOTONES --- */
+.btn-primario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding: 0.85rem 1.85rem;
+    background: linear-gradient(135deg, var(--acento), #ea580c);
+    color: var(--blanco);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: 0.01em;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.45);
+}
+
+.btn-primario:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -4px rgba(234, 88, 12, 0.55);
+    filter: brightness(1.05);
+}
+
+.btn-primario:active {
+    transform: translateY(0);
+}
+
+/* --- GRILLAS Y TARJETAS --- */
+.grid-3, .grid-4 {
+    display: grid;
+    gap: 1.75rem;
+}
+
+.grid-3 { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); }
+
+.card-producto {
+    background: var(--blanco);
+    border-radius: 20px;
+    padding: 1.25rem;
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow: var(--sombra-card);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-producto:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-hover);
+    border-color: rgba(13, 148, 136, 0.35);
+}
+
+.card-producto img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 1rem;
+    transition: transform 0.4s ease;
+}
+
+.card-producto:hover img {
+    transform: scale(1.02);
+}
+
+.card-producto h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.45rem;
+    color: var(--primario-profundo);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.card-producto p {
+    font-size: 0.92rem;
+    color: var(--texto-suave);
+    margin-bottom: 0.85rem;
+    line-height: 1.5;
+}
+
+.precio {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--borde);
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.precio .tachado {
+    text-decoration: line-through;
+    color: #94a3b8;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.precio strong {
+    color: var(--peligro);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.card-producto a, .card-producto button {
+    margin-top: 0.5rem;
+    padding: 0.68rem 1rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.card-producto a {
+    background: var(--primario-claro);
+    color: var(--primario-oscuro);
+    border: 1px solid rgba(13, 148, 136, 0.25);
+}
+
+.card-producto a:hover {
+    background: var(--primario);
+    color: var(--blanco);
+}
+
+.card-producto button.btn-agregar {
+    background: linear-gradient(135deg, var(--acento), #ea580c);
+    color: var(--blanco);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+}
+
+.card-producto button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+}
+
+/* --- BARRA DE FILTROS --- */
+.filtros {
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    align-items: center;
+    background: var(--blanco);
+    padding: 1.15rem;
+    border-radius: 16px;
+    border: 1px solid var(--borde);
+    box-shadow: var(--sombra-suave);
+    margin-bottom: 2.25rem;
+}
+
+.filtros input, .filtros select {
+    flex: 1;
+    min-width: 190px;
+    padding: 0.72rem 1rem;
+    border: 1.5px solid var(--borde);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    color: var(--texto);
+    background: #f8fafc;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.filtros input:focus, .filtros select:focus {
+    background: var(--blanco);
+    border-color: var(--primario);
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+}
+
+/* --- LOADER Y ALERTAS --- */
+.loader {
+    text-align: center;
+    padding: 3rem;
+    grid-column: 1 / -1;
+}
+
+.spinner {
+    width: 46px;
+    height: 46px;
+    border: 4px solid #e2e8f0;
+    border-top-color: var(--primario);
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    animation: girar 0.75s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+.alerta {
+    padding: 1.1rem 1.35rem;
+    border-radius: 12px;
+    margin: 1rem 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.alerta-error {
+    background: #fff1f2;
+    color: #9f1239;
+    border: 1px solid #fecdd3;
+    border-left: 5px solid var(--peligro);
+}
+
+.alerta-vacio {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    border-left: 5px solid var(--acento);
+}
+
+.alerta-exito {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    border-left: 5px solid #10b981;
+}
+
+/* --- DETALLE Y FORMULARIO DE CITA --- */
+.detalle-producto {
+    background: var(--blanco);
+    padding: 2.25rem;
+    border-radius: 22px;
+    border: 1px solid var(--borde);
+    box-shadow: var(--sombra-card);
+}
+
+.detalle-producto img {
+    max-width: 100%;
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+}
+
+.form-cita {
+    display: grid;
+    gap: 1rem;
+    max-width: 580px;
+    background: var(--blanco);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--borde);
+    box-shadow: var(--sombra-card);
+    margin-top: 1.25rem;
+}
+
+.form-cita input, .form-cita select {
+    padding: 0.82rem 1rem;
+    border: 1.5px solid var(--borde);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #f8fafc;
+    transition: all 0.2s;
+    outline: none;
+}
+
+.form-cita input:focus, .form-cita select:focus {
+    background: var(--blanco);
+    border-color: var(--primario);
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+}
+
+/* --- LISTA DEL CARRITO --- */
+.lista-carrito .item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--blanco);
+    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--borde);
+    margin-bottom: 1rem;
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.2s;
+}
+
+.lista-carrito .item-carrito:hover {
+    transform: translateX(4px);
+}
+
+/* --- NOTIFICACIÓN TOAST --- */
+.toast-vitalis {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--primario-profundo);
+    color: var(--blanco);
+    padding: 1rem 1.5rem;
+    border-radius: 14px;
+    box-shadow: 0 15px 30px rgba(15, 23, 42, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-weight: 600;
+    animation: subirToast 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes subirToast {
+    from { opacity: 0; transform: translateY(24px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-top: 4rem;
+    background: var(--blanco);
+    border-top: 1px solid var(--borde);
+}

@@ -1,0 +1,1 @@
+function e(e){return e==null?`S/ 0.00`:`S/ ${Number(e).toFixed(2)}`}function t(e){return e?new Date(e).toLocaleDateString(`es-PE`,{day:`2-digit`,month:`long`,year:`numeric`}):``}export{e as n,t};

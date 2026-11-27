@@ -1,0 +1,1 @@
+import{o as e}from"./alerta-CCTWZA5W.js";function t(t){let n=t?`?especialidadId=${t}`:``;return e(`/api/medicos${n}`)}export{t};
